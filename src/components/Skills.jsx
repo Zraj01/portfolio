@@ -6,6 +6,8 @@ import {
 } from 'react-icons/si';
 import { FaCss3Alt } from 'react-icons/fa';
 import { VscVscode } from 'react-icons/vsc';
+import use3DTilt from '../hooks/use3DTilt';
+import InteractiveText from './InteractiveText';
 
 const skillsData = [
   { category: 'Languages', items: [
@@ -36,20 +38,31 @@ const skillsData = [
 ];
 
 const SkillCard = ({ skill, index }) => {
+  const { ref, style } = use3DTilt(15);
+
   return (
     <motion.div
+      ref={ref}
+      style={{ ...style, transformStyle: 'preserve-3d' }}
       variants={{
         hidden: { opacity: 0, y: 20 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
       }}
-      whileHover={{ y: -5, scale: 1.02 }}
-      className="group relative flex items-center gap-4 p-4 rounded-lg bg-neutral-900/50 border border-white/5 hover:border-[#c5a059]/30 transition-colors cursor-pointer overflow-hidden"
+      className="group relative flex items-center gap-4 p-4 rounded-lg bg-neutral-900/40 border border-white/5 hover:border-[#c5a059]/25 transition-colors cursor-pointer overflow-hidden"
     >
+      {/* Specular gloss highlight */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20"
+        style={{
+          background: `radial-gradient(circle at var(--gloss-x, 50%) var(--gloss-y, 50%), rgba(255, 255, 255, 0.08) 0%, transparent 65%)`
+        }}
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-[#c5a059]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div className="text-gray-400 group-hover:text-[#c5a059] transition-colors duration-300 z-10">
+      
+      <div className="text-gray-400 group-hover:text-[#c5a059] transition-colors duration-300 z-10" style={{ transform: 'translateZ(20px)' }}>
         {skill.icon}
       </div>
-      <span className="font-medium text-gray-300 group-hover:text-white transition-colors duration-300 z-10">
+      <span className="font-medium text-gray-300 group-hover:text-white transition-colors duration-300 z-10" style={{ transform: 'translateZ(10px)' }}>
         {skill.name}
       </span>
     </motion.div>
@@ -61,17 +74,12 @@ const Skills = () => {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" className="py-32 px-6 md:px-12 bg-luxury-black relative" ref={containerRef}>
+    <section id="skills" className="py-32 px-6 md:px-12 bg-transparent relative" ref={containerRef}>
       <div className="container mx-auto max-w-7xl">
         <div className="mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter"
-          >
-            Technical Arsenal
-          </motion.h2>
+          <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tighter">
+            <InteractiveText text="Technical Arsenal" />
+          </h2>
           <motion.div 
             initial={{ opacity: 0, scaleX: 0 }}
             animate={isInView ? { opacity: 1, scaleX: 1 } : {}}

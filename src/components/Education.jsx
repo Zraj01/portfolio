@@ -46,7 +46,7 @@ const Education = () => {
   const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="education" className="py-32 px-6 md:px-12 bg-luxury-gray relative" ref={containerRef}>
+    <section id="education" className="py-32 px-6 md:px-12 bg-transparent relative" ref={containerRef}>
       <div className="container mx-auto max-w-7xl">
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">

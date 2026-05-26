@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Navigation from './components/Navigation';
 import CustomCursor from './components/CustomCursor';
+import ThreeCanvas from './components/ThreeCanvas';
 
 function App() {
   useEffect(() => {
@@ -39,10 +40,16 @@ function App() {
   return (
     <div className="relative min-h-screen bg-luxury-black text-luxury-white overflow-hidden selection:bg-luxury-gold selection:text-black">
       <div className="noise-bg"></div>
+      
+      {/* Dynamic 3D WebGL Background Layer */}
+      <div className="fixed inset-0 w-full h-full z-0 pointer-events-none overflow-hidden">
+        <ThreeCanvas />
+      </div>
+
       <CustomCursor />
       <Navigation />
       
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Skills />

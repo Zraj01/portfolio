@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const Footer = () => {
   return (
-    <footer className="bg-luxury-black pt-20 pb-10 border-t border-white/5 relative z-10">
+    <footer className="bg-transparent pt-20 pb-10 border-t border-white/5 relative z-10">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-center mb-16">
           <div className="mb-8 md:mb-0">

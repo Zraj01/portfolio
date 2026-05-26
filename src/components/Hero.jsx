@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
+import Magnetic from './Magnetic';
+import InteractiveText from './InteractiveText';
 
 const Hero = () => {
   const containerRef = useRef(null);
@@ -60,15 +62,10 @@ const Hero = () => {
         </div>
 
         <div className="overflow-hidden">
-          <motion.h1 
-            custom={1}
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            className="text-[12vw] md:text-[8vw] lg:text-[7rem] font-display font-bold leading-[0.9] tracking-tighter uppercase"
-          >
-            Raj <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Choudhary</span>
-          </motion.h1>
+          <h1 className="text-[12vw] md:text-[8vw] lg:text-[7rem] font-display font-bold leading-[0.9] tracking-tighter uppercase">
+            <InteractiveText text="Raj" className="text-white" />{' '}
+            <InteractiveText text="Choudhary" className="text-white" />
+          </h1>
         </div>
 
         <div className="mt-8 flex flex-col items-center overflow-hidden">
@@ -104,17 +101,23 @@ const Hero = () => {
           variants={textVariants}
           className="mt-12 flex flex-col sm:flex-row gap-6 items-center"
         >
-          <a href="#projects" className="group relative px-8 py-4 bg-white text-black font-medium overflow-hidden rounded-full transition-transform hover:scale-105">
-            <span className="relative z-10">View Work</span>
-            <div className="absolute inset-0 bg-[#c5a059] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out z-0"></div>
-          </a>
-          <a href="#contact" className="group px-8 py-4 border border-white/30 text-white font-medium rounded-full hover:bg-white/5 transition-all duration-300">
-            Contact Me
-          </a>
-          <a href="https://drive.google.com/file/d/17zbAcbWGZOvnv0wO97ehtZ7lVOmLnBVl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-300">
-            Download Resume
-            <span className="transform group-hover:translate-y-1 transition-transform">↓</span>
-          </a>
+          <Magnetic>
+            <a href="#projects" className="group relative px-8 py-4 bg-white text-black font-medium overflow-hidden rounded-full transition-transform hover:scale-105">
+              <span className="relative z-10">View Work</span>
+              <div className="absolute inset-0 bg-[#c5a059] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out z-0"></div>
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#contact" className="group px-8 py-4 border border-white/30 text-white font-medium rounded-full hover:bg-white/5 transition-all duration-300">
+              Contact Me
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="https://drive.google.com/file/d/17zbAcbWGZOvnv0wO97ehtZ7lVOmLnBVl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors duration-300">
+              Download Resume
+              <span className="transform group-hover:translate-y-1 transition-transform">↓</span>
+            </a>
+          </Magnetic>
         </motion.div>
       </div>
 
